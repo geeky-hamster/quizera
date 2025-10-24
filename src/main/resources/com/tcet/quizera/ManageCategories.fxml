@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.tcet.quizera.controller.ManageCategoriesController">
+    
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 20;">
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Button fx:id="backButton" text="← Back to Dashboard" onAction="#handleBack" 
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+                <Label text="Manage Categories" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </HBox>
+            <Label fx:id="messageLabel" style="-fx-text-fill: #ecf0f1; -fx-font-size: 14px;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+            <!-- Add Category Form -->
+            <VBox spacing="10" style="-fx-border-color: #bdc3c7; -fx-border-width: 1; -fx-padding: 15; -fx-background-color: white;">
+                <Label text="Add New Category" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Category Name:"/>
+                        <TextField fx:id="categoryNameField" promptText="e.g., Mathematics, Science"/>
+                    </VBox>
+                    <Button text="Add Category" onAction="#handleAddCategory" 
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Categories List -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="Existing Categories" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="categoriesContainer" spacing="10" style="-fx-padding: 10;"/>
+                </ScrollPane>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

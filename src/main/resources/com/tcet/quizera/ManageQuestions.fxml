@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.tcet.quizera.controller.ManageQuestionsController">
+    
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 20;">
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Button fx:id="backButton" text="← Back to Dashboard" onAction="#handleBack" 
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+                <Label text="Manage Questions" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </HBox>
+            <Label fx:id="messageLabel" style="-fx-text-fill: #ecf0f1; -fx-font-size: 14px;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+            <!-- Add Question Form -->
+            <VBox spacing="10" style="-fx-border-color: #bdc3c7; -fx-border-width: 1; -fx-padding: 15; -fx-background-color: white;">
+                <Label text="Add New Question" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Category:"/>
+                        <ComboBox fx:id="categoryCombo" prefWidth="200"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Difficulty:"/>
+                        <ComboBox fx:id="difficultyCombo" prefWidth="150"/>
+                    </VBox>
+                </HBox>
+                
+                <VBox spacing="5">
+                    <Label text="Question Text:"/>
+                    <TextArea fx:id="questionTextArea" prefRowCount="3" wrapText="true"/>
+                </VBox>
+                
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Option A:"/>
+                        <TextField fx:id="optionAField"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Option B:"/>
+                        <TextField fx:id="optionBField"/>
+                    </VBox>
+                </HBox>
+                
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Option C:"/>
+                        <TextField fx:id="optionCField"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Option D:"/>
+                        <TextField fx:id="optionDField"/>
+                    </VBox>
+                </HBox>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Correct Answer:"/>
+                        <ComboBox fx:id="correctAnswerCombo" prefWidth="100"/>
+                    </VBox>
+                    <Button text="Add Question" onAction="#handleAddQuestion" 
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                    <Button text="Clear" onAction="#handleClear" 
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Questions List -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="Existing Questions" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="filterCategoryCombo" promptText="Filter by Category" prefWidth="200"/>
+                    <ComboBox fx:id="filterDifficultyCombo" promptText="Filter by Difficulty" prefWidth="150"/>
+                    <Button text="Apply Filter" onAction="#handleFilter" 
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    <Button text="Clear Filter" onAction="#handleClearFilter" 
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="questionsContainer" spacing="10" style="-fx-padding: 10;"/>
+                </ScrollPane>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

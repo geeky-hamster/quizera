@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tcet.quizera.controller.ScoreViewController">
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="80.0" style="-fx-background-color: #2c3e50;" spacing="20.0">
+            <padding>
+                <Insets left="30.0" right="30.0" />
+            </padding>
+            <Label text="QUIZERA" textFill="WHITE" style="-fx-font-size: 28px; -fx-font-weight: bold;" />
+        </HBox>
+    </top>
+    
+    <!-- Center Content -->
+    <center>
+        <VBox alignment="CENTER" spacing="40.0">
+            <padding>
+                <Insets top="80.0" left="100.0" right="100.0" bottom="80.0" />
+            </padding>
+            
+            <Label text="Quiz Completed!" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+            
+            <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #ecf0f1; -fx-padding: 50; -fx-background-radius: 15;">
+                <Label text="Your Score" style="-fx-font-size: 24px; -fx-text-fill: #7f8c8d;" />
+                <Label fx:id="scoreLabel" text="0/10" style="-fx-font-size: 72px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                <Label fx:id="percentageLabel" text="0%" style="-fx-font-size: 32px; -fx-text-fill: #3498db;" />
+            </VBox>
+            
+            <VBox spacing="15.0" alignment="CENTER">
+                <HBox spacing="30.0" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="5.0">
+                        <Label text="Correct" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="correctLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5.0">
+                        <Label text="Wrong" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="wrongLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5.0">
+                        <Label text="Total" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #3498db;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <Label fx:id="messageLabel" text="Thank you for taking the quiz!" style="-fx-font-size: 18px; -fx-text-fill: #7f8c8d;" />
+            
+            <HBox spacing="20.0" alignment="CENTER">
+                <Button text="Back to Dashboard" onAction="#backToDashboard" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 30;" />
+                <Button text="View Details" onAction="#viewDetails" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 30;" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
