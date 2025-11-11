@@ -29,9 +29,6 @@
 - [Installation Guide](#installation-guide)
 - [Configuration](#configuration)
 - [Usage Guide](#usage-guide)
-- [Screenshots](#screenshots)
-- [Future Enhancements](#future-enhancements)
-- [Contributing](#contributing)
 - [License](#license)
 
 ---
