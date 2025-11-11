@@ -33,9 +33,11 @@ public class ScoreViewController {
 
     private int userId;
     private String username;
+    private int attemptId;
 
-    public void setScoreData(int correct, int total, int userId) {
+    public void setScoreData(int correct, int total, int userId, int attemptId) {
         this.userId = userId;
+        this.attemptId = attemptId;
         loadUsername();
 
         int wrong = total - correct;
@@ -98,7 +100,20 @@ public class ScoreViewController {
 
     @FXML
     private void viewDetails() {
-        messageLabel.setText("Detailed results view - Coming soon!");
-        messageLabel.setStyle("-fx-font-size: 18px; -fx-text-fill: #3498db;");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/tcet/quizera/AttemptDetails.fxml"));
+            Scene scene = new Scene(loader.load());
+            
+            AttemptDetailsController controller = loader.getController();
+            controller.setAttemptData(attemptId, userId);
+            
+            Stage stage = (Stage) scoreLabel.getScene().getWindow();
+            stage.setScene(scene);
+            stage.setTitle("Quizera - Attempt Details");
+        } catch (Exception e) {
+            e.printStackTrace();
+            messageLabel.setText("Error loading details: " + e.getMessage());
+            messageLabel.setStyle("-fx-font-size: 18px; -fx-text-fill: red;");
+        }
     }
 }

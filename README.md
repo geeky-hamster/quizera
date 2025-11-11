@@ -188,8 +188,7 @@ quizera/
 │   │       └── com/tcet/quizera/            # FXML View Files
 │   │           ├── Login.fxml
 │   │           ├── Register.fxml
-│   │           ├── AdminDashboard.fxml
-│   │           ├── AdminStats.fxml
+│   │           ├── AdminDashboard.fxml      # Integrated statistics
 │   │           ├── ManageCategories.fxml
 │   │           ├── ManageQuestions.fxml
 │   │           ├── ManageUsers.fxml
@@ -357,6 +356,7 @@ Category Selected → Load Available Difficulties → Display Quiz Cards → Sta
 - Correct/wrong answer breakdown
 - Performance-based messages
 - Color-coded feedback (green/blue/orange)
+- Direct navigation to detailed attempt analysis
 
 **Performance Tiers**:
 - 🎉 **Excellent** (≥80%): Green message
@@ -364,10 +364,10 @@ Category Selected → Load Available Difficulties → Display Quiz Cards → Sta
 - 💪 **Keep Trying** (<60%): Orange message
 
 **Methods**:
-- `setScoreData()`: Calculates and displays results
+- `setScoreData()`: Calculates and displays results with attemptId
 - `loadUsername()`: Retrieves user information
 - `backToDashboard()`: Returns to main dashboard
-- `viewDetails()`: Future feature for detailed review
+- `viewDetails()`: Navigates to detailed attempt review page
 
 ---
 
@@ -403,51 +403,64 @@ Category Selected → Load Available Difficulties → Display Quiz Cards → Sta
 
 **Key Features**:
 - Complete question list with user answers
-- Correct answer indication
-- Right/wrong answer highlighting
-- Score summary
-- Question difficulty display
+- Correct answer indication with ✓ icon
+- Right/wrong answer highlighting (green/red)
+- Score summary with percentage
+- Performance pie chart visualization
+- Quiz duration and timestamps
+- Color-coded question cards based on correctness
+- Detailed option-level feedback
+
+**Methods**:
+- `setAttemptData()`: Initializes view with attempt and user ID
+- `loadAttemptDetails()`: Fetches quiz attempt summary information
+- `loadQuestionDetails()`: Retrieves all questions with user answers
+- `createQuestionCard()`: Creates visual card for each question
+- `createOptionLabel()`: Formats individual options with indicators
+- `handleBack()`: Returns to results history view
 
 ---
 
 ### 3. Admin Module
 
 #### **AdminDashboardController.java**
-**Purpose**: Central navigation hub for administrators
+**Purpose**: Comprehensive admin dashboard with integrated statistics and navigation
 
 **Key Features**:
-- Access to all management modules
-- Statistics overview
-- Category management
-- Question bank management
-- User account management
-- Logout functionality
+- **Integrated Statistics Dashboard**: All metrics displayed on main screen
+- **Summary Cards**: Total users, questions, attempts, and average score
+- **Visual Analytics**: 
+  - Category-wise questions bar chart
+  - Difficulty distribution pie chart
+  - Quiz attempts by category bar chart
+  - User roles distribution pie chart
+- **Recent Activity Table**: Last 10 quiz attempts with details
+- Direct navigation to management modules
+- Scrollable content area for complete data visibility
 
 **Navigation Options**:
-- View Statistics
 - Manage Categories
 - Manage Questions
 - Manage Users
+- Logout
 
 **Methods**:
-- `showStatistics()`: Opens admin statistics view
+- `initialize()`: Sets up table columns and loads all statistics
+- `setupTableColumns()`: Configures table cell value factories
+- `loadAllStats()`: Orchestrates loading of all dashboard components
+- `loadSummaryStats()`: Fetches user, question, and attempt counts
+- `loadCategoryQuestionsChart()`: Populates category questions bar chart
+- `loadDifficultyChart()`: Generates difficulty distribution pie chart
+- `loadAttemptsByCategoryChart()`: Creates attempts by category chart
+- `loadUserRolesChart()`: Displays user role distribution
+- `loadRecentAttempts()`: Fetches and displays recent quiz activity
 - `showCategories()`: Opens category management
 - `showQuestions()`: Opens question management
 - `showUsers()`: Opens user management
 - `handleLogout()`: Returns to login
 
----
-
-#### **AdminStatsController.java**
-**Purpose**: Comprehensive system analytics for administrators
-
-**Key Features**:
-- Total user count
-- Total quiz attempts
-- Average score metrics
-- Category-wise statistics
-- User engagement data
-- Performance trends
+**Inner Classes**:
+- `QuizAttempt`: Data model for recent attempts table
 
 ---
 
@@ -616,17 +629,17 @@ try (Connection conn = DBConnection.connect()) {
               ▼                         ▼
     ┌─────────────────┐       ┌─────────────────┐
     │  Admin Dashboard│       │  User Dashboard │
-    └────────┬────────┘       └────────┬────────┘
+    │  (with Stats)   │       └────────┬────────┘
+    └────────┬────────┘                │
              │                          │
-    ┌────────┴────────┐                │
-    │                 │                ▼
-    ▼                 ▼        ┌───────────────┐
-┌───────┐      ┌──────────┐   │Select Category│
-│Stats  │      │ Manage   │   └───────┬───────┘
-└───────┘      │Categories│           │
-               │Questions │           ▼
-               │Users     │   ┌───────────────┐
-               └──────────┘   │Choose Difficulty│
+    ┌────────┴────────┐                ▼
+    │                 │        ┌───────────────┐
+    ▼                 ▼        │Select Category│
+┌──────────┐   ┌──────────┐   └───────┬───────┘
+│ Manage   │   │ Manage   │           │
+│Categories│   │Questions │           ▼
+│& Users   │   └──────────┘   ┌───────────────┐
+└──────────┘                  │Choose Difficulty│
                               └───────┬───────┘
                                       │
                                       ▼
@@ -643,9 +656,10 @@ try (Connection conn = DBConnection.connect()) {
                           ┌───────────┴───────────┐
                           │                       │
                           ▼                       ▼
-                  ┌───────────────┐       ┌──────────────┐
-                  │ Back to Home  │       │ View Details │
-                  └───────────────┘       └──────────────┘
+                  ┌───────────────┐       ┌──────────────────┐
+                  │ Back to Home  │       │ Attempt Details  │
+                  └───────────────┘       │ (Q-by-Q Review)  │
+                                          └──────────────────┘
 ```
 
 ### Quiz Taking Flow (Detailed)
@@ -1178,13 +1192,20 @@ To change Java version:
 9. View your score and performance
 
 #### 3. **Viewing Results**
-1. From user dashboard, click "My Results"
-2. View summary statistics:
-   - Total attempts
-   - Average score
-   - Highest score
-3. Filter by category or difficulty
-4. Click "View Details" on any attempt for question-by-question review
+1. **After Quiz Completion**:
+   - View score summary immediately
+   - Click "View Details" for comprehensive analysis
+   - See color-coded correct/wrong answers
+   - Review each question with proper solutions
+
+2. **From Results History**:
+   - From user dashboard, click "My Results"
+   - View summary statistics:
+     - Total attempts
+     - Average score
+     - Highest score
+   - Filter by category or difficulty
+   - Click "View Details" on any past attempt for detailed review
 
 ### For Administrators
 
@@ -1219,161 +1240,10 @@ To change Java version:
 5. Delete user accounts
 
 #### 5. **Viewing Statistics**
-1. Click "View Statistics"
-2. Review system metrics:
-   - Total users
-   - Total attempts
-   - Average scores
-   - Category performance
-
----
-
-## 📸 Screenshots
-
-### Login Screen
-- Clean and modern interface
-- Username/email login
-- Registration link
-
-### User Dashboard
-- Category grid layout
-- Visual category cards
-- Quiz count indicators
-
-### Quiz Interface
-- Question display with timer
-- Four multiple-choice options
-- Navigation buttons
-- Progress indicator
-
-### Score Screen
-- Performance summary
-- Percentage display
-- Motivational messages
-
-### Admin Dashboard
-- Management module access
-- Statistics overview
-- Navigation buttons
-
-### Manage Questions
-- Question entry form
-- Existing questions list
-- Filter options
-
----
-
-## 🔮 Future Enhancements
-
-### Planned Features
-
-1. **Enhanced Security**
-   - Password encryption (BCrypt/SHA-256)
-   - Session management
-   - CAPTCHA on registration
-   - Two-factor authentication
-
-2. **Advanced Quiz Features**
-   - Multiple quiz types (True/False, Fill-in-blank)
-   - Quiz scheduling
-   - Randomized option order
-   - Question pool management
-   - Time per question option
-
-3. **Reporting & Analytics**
-   - Detailed performance graphs
-   - Category-wise progress tracking
-   - Comparative analysis
-   - Export results to PDF/Excel
-   - Performance trends over time
-
-4. **Social Features**
-   - Leaderboards
-   - Achievement badges
-   - Quiz sharing
-   - Challenge friends
-   - Discussion forums
-
-5. **User Experience**
-   - Dark mode theme
-   - Customizable UI
-   - Keyboard shortcuts
-   - Sound effects
-   - Animations
-
-6. **Technical Improvements**
-   - RESTful API backend
-   - Microservices architecture
-   - Cloud deployment
-   - Mobile app version
-   - Offline quiz capability
-
-7. **Content Management**
-   - Bulk question import (CSV/JSON)
-   - Question versioning
-   - Media support (images in questions)
-   - LaTeX support for mathematical notation
-   - Multi-language support
-
-8. **Administrative Tools**
-   - Advanced user analytics
-   - System health monitoring
-   - Backup/restore functionality
-   - Audit logging
-   - Role-based permissions
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these guidelines:
-
-### How to Contribute
-
-1. **Fork the Repository**
-   ```bash
-   git clone https://github.com/geeky-hamster/quizera.git
-   ```
-
-2. **Create a Feature Branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-
-3. **Make Your Changes**
-   - Follow existing code style
-   - Add comments for complex logic
-   - Update documentation
-
-4. **Test Your Changes**
-   - Ensure application runs without errors
-   - Test all affected functionality
-   - Check database operations
-
-5. **Commit Your Changes**
-   ```bash
-   git add .
-   git commit -m "Add: brief description of changes"
-   ```
-
-6. **Push to Your Fork**
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-
-7. **Create Pull Request**
-   - Go to original repository
-   - Click "New Pull Request"
-   - Describe your changes
-   - Submit for review
-
-### Code Style Guidelines
-
-- **Java**: Follow Oracle Java conventions
-- **Indentation**: 4 spaces
-- **Naming**: camelCase for variables/methods, PascalCase for classes
-- **Comments**: Javadoc for public methods
-- **Line Length**: Max 120 characters
+Statistics are now integrated directly into the admin dashboard. Upon login, admins immediately see:
+- **Summary Cards**: Total users, questions, attempts, and average scores
+- **Visual Charts**: Category questions, difficulty distribution, attempts by category, and user roles
+- **Recent Activity**: Table showing the latest 10 quiz attempts with user details
 
 ---
 
@@ -1407,38 +1277,12 @@ SOFTWARE.
 
 ---
 
-## 👥 Authors
-
-- **Geeky Hamster** - *Initial work* - [geeky-hamster](https://github.com/geeky-hamster)
-
----
-
 ## 🙏 Acknowledgments
 
 - JavaFX community for excellent documentation
 - MySQL for reliable database system
 - Apache Maven for dependency management
 - All contributors and testers
-
----
-
-## 📞 Support
-
-For issues, questions, or suggestions:
-
-- **GitHub Issues**: [Create an issue](https://github.com/geeky-hamster/quizera/issues)
-- **Email**: support@quizera.com
-- **Documentation**: Check this README
-
----
-
-## 📊 Project Status
-
-🟢 **Active Development**
-
-Current Version: 1.0-SNAPSHOT
-
-Last Updated: November 2025
 
 ---
 

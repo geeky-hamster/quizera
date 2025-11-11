@@ -55,7 +55,7 @@
                         <!-- Default configuration for running -->
                         <!-- Usage: mvn clean javafx:run -->
                         <id>default-cli</id>
-                        <configuration>
+                        <configuration>.tcet.quizera.main.Main
                             <mainClass>com.tcet.quizera.main.MainApp</mainClass>
                         </configuration>
                     </execution>

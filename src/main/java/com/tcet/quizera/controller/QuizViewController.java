@@ -319,7 +319,7 @@ public class QuizViewController {
             Scene scene = new Scene(loader.load());
             
             ScoreViewController controller = loader.getController();
-            controller.setScoreData(correct, total, userId);
+            controller.setScoreData(correct, total, userId, attemptId);
             
             Stage stage = (Stage) questionTextLabel.getScene().getWindow();
             stage.setScene(scene);
